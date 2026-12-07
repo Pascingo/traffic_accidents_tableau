@@ -53,7 +53,21 @@ The data is Swiss open government data; when reusing it, cite the source. See `l
 
 ## Data Preparation
 
-The raw files were cleaned and harmonised into four analysis tables in `data/cleaned/`:
+The data was prepared in **Tableau Prep** with two flows in `prep/`:
+
+```mermaid
+flowchart LR
+    R[data/raw/<br/>ASTRA + BFS CSVs] -->|01_cleaning.tfl| C[4 cleaned tables<br/>German labels]
+    C -->|02_translation_en.tfl| E[4 extracts<br/>English labels]
+    E --> T[traffic_accidents_story.twbx]
+```
+
+| Flow | What it does |
+|---|---|
+| `prep/01_cleaning.tfl` | Loads the five raw CSVs, removes unused columns, renames and retypes fields, derives date parts and involvement flags, applies filters and combines the two vehicle stock periods. Writes the four analysis tables. |
+| `prep/02_translation_en.tfl` | Remaps the German category values (severity, road type, cause, accident type, …) to English for the story. |
+
+The raw files were cleaned and harmonised into four analysis tables. Their German versions are stored in `data/cleaned/`:
 
 | Cleaned table | Based on | Main transformations |
 |---|---|---|
@@ -62,6 +76,8 @@ The raw files were cleaned and harmonised into four analysis tables in `data/cle
 | `Unfaelle_Ursache.csv` | BFS accidents by cause | Long format by cause, road user, road type and severity |
 | `Fahrzeugzulassungen.csv.gz` | BFS vehicle stock (both periods merged) | Long format by year, canton, vehicle type, first registration and fuel |
 
+**Running the flows:** Open the flows in Tableau Prep Builder. The file paths in them start with the placeholder `/path/to/traffic_accidents_tableau/`. Point each input to the matching file in `data/raw/` and each output to `prep/output/` (gunzip the ASTRA file first, see below). Run `01_cleaning.tfl` first, then `02_translation_en.tfl`.
+
 In Tableau, the tables are combined into one multi-connection extract. The accident and vehicle data are related through **canton** and **year**, which allows the exposure-adjusted indicator *accidents per 1,000 vehicles*.
 
 ## Repository Structure
@@ -69,6 +85,9 @@ In Tableau, the tables are combined into one multi-connection extract. The accid
 ```
 ├── dashboard/
 │   └── traffic_accidents_story.twbx      # packaged Tableau story (data included)
+├── prep/
+│   ├── 01_cleaning.tfl                   # Tableau Prep: raw → cleaned tables
+│   └── 02_translation_en.tfl             # Tableau Prep: German → English labels
 └── data/
     ├── raw/                              # original downloads (ASTRA, BFS)
     │   └── astra_accident_locations/     # large file gzipped, plus ASTRA readme and license
