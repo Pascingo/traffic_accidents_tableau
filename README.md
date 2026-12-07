@@ -10,19 +10,57 @@ An interactive Tableau story with seven dashboards on Swiss road traffic acciden
 
 📊 **Workbook:** [`dashboard/traffic_accidents_story.twbx`](dashboard/traffic_accidents_story.twbx). It can be opened in Tableau Desktop or the free [Tableau Public](https://public.tableau.com/app/discover) desktop app; all data is packaged in the file.
 
+![Where and when accidents happen](img/02_where_and_when.png)
+*Story point 2: accident locations by severity and the time-of-day profile, with a clear peak between 16:00 and 18:00.*
+
 ---
 
 ## Story Structure
 
 | # | Story point | Key question |
 |---|---|---|
-| 1 | **Overview of Road Traffic Accidents** | How have accidents developed per year and month, by severity? |
-| 2 | **Where and When Accidents Happen** | Which regions and times of day are most affected? (point map + time-of-day profile) |
-| 3 | **Accidents Relative to Vehicle Registrations** | Is road safety improving once exposure is taken into account? (cantonal map) |
-| 4 | **Seasonal and Monthly Trends** | Are there recurring seasonal patterns? |
-| 5 | **Involvement of Other Road Users** | How often are pedestrians, cyclists and motorcyclists involved? |
-| 6 | **Accident Causes and Severities** | Which causes dominate, and on which road types? (heatmap) |
-| 7 | **Conclusions and Recommendations** | What should road safety policy focus on? |
+| 1 | [**Overview of Road Traffic Accidents**](img/01_overview.png) | How have accidents developed per year and month, by severity? |
+| 2 | [**Where and When Accidents Happen**](img/02_where_and_when.png) | Which regions and times of day are most affected? (point map + time-of-day profile) |
+| 3 | [**Accidents Relative to Vehicle Registrations**](img/03_accidents_per_vehicles.png) | Is road safety improving once exposure is taken into account? (cantonal map) |
+| 4 | [**Seasonal and Monthly Trends**](img/04_seasonal_trends.png) | Are there recurring seasonal patterns? |
+| 5 | [**Involvement of Other Road Users**](img/05_other_road_users.png) | How often are pedestrians, cyclists and motorcyclists involved? |
+| 6 | [**Accident Causes and Severities**](img/06_causes_and_severity.png) | Which causes dominate, and on which road types? (heatmap) |
+| 7 | [**Conclusions and Recommendations**](img/07_conclusions.png) | What should road safety policy focus on? |
+
+Click a story point to see its dashboard, or expand the gallery:
+
+<details>
+<summary><b>All seven dashboards</b></summary>
+
+**1. Overview of Road Traffic Accidents**
+
+![Overview of Road Traffic Accidents](img/01_overview.png)
+
+**2. Where and When Accidents Happen**
+
+![Where and When Accidents Happen](img/02_where_and_when.png)
+
+**3. Accidents Relative to Vehicle Registrations**
+
+![Accidents Relative to Vehicle Registrations](img/03_accidents_per_vehicles.png)
+
+**4. Seasonal and Monthly Trends**
+
+![Seasonal and Monthly Trends](img/04_seasonal_trends.png)
+
+**5. Involvement of Other Road Users**
+
+![Involvement of Other Road Users](img/05_other_road_users.png)
+
+**6. Accident Causes and Severities**
+
+![Accident Causes and Severities](img/06_causes_and_severity.png)
+
+**7. Conclusions and Recommendations**
+
+![Conclusions and Recommendations](img/07_conclusions.png)
+
+</details>
 
 ## Key Findings
 
@@ -85,6 +123,7 @@ In Tableau, the tables are combined into one multi-connection extract. The accid
 ```
 ├── dashboard/
 │   └── traffic_accidents_story.twbx      # packaged Tableau story (data included)
+├── img/                                # dashboard screenshots
 ├── prep/
 │   ├── 01_cleaning.tfl                   # Tableau Prep: raw → cleaned tables
 │   └── 02_translation_en.tfl             # Tableau Prep: German → English labels
