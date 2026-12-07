@@ -1,0 +1,8 @@
+.DS_Store
+__MACOSX/
+~$*
+
+# Large files are stored gzipped (GitHub limit: 100 MB per file).
+# Ignore the unzipped versions if you decompress them locally.
+data/raw/astra_accident_locations/RoadTrafficAccidentLocations.csv
+data/cleaned/Fahrzeugzulassungen.csv
